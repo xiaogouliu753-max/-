@@ -1,4 +1,4 @@
-:root { --header: clamp(64px,6.071vw,120px); color-scheme: light; font-family: "Microsoft YaHei",sans-serif; }
+:root { --header: max(64px,6.071vw); color-scheme: light; font-family: "Microsoft YaHei",sans-serif; }
 * { box-sizing: border-box; }
 body { margin:0; background:#fff; }
 button { font:inherit; cursor:pointer; touch-action:manipulation; }
