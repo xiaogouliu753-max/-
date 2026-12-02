@@ -22,7 +22,7 @@ main>section { position:fixed; inset:0; overflow:hidden; }
 .silk.busy { cursor:wait; }
 .caption { position:absolute; pointer-events:none; opacity:0; transition:opacity .22s; }
 .caption.visible { opacity:1; }
-.fan { position:absolute; width:67.3%; height:auto; top:79.25%; left:16.35%; pointer-events:none; }
+.fan { position:absolute; width:100%; height:auto; top:80.8%; left:0; pointer-events:none; }
 .craft-controls { position:absolute; z-index:5; bottom:20px; inset-inline:24px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
 .craft-controls button,.gallery-controls button,#close-pattern { border:1px solid #f3dbb1; border-radius:100px; background:#653a27ed; color:#fff5e5; padding:10px 22px; min-height:44px; font-size:14px; }
 .craft-controls p { margin:0; padding:9px 18px; border-radius:30px; background:#352115db; color:#fff5e5; text-align:center; font-size:14px; }
