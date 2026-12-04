@@ -1,6 +1,8 @@
 # 艾德莱斯绸交互网页
 
-GitHub Pages 默认入口为 V2.0。
+GitHub Pages 默认入口为 V3.0。V3.0 改善了丝线拖动，并固定浸染动画中染缸的大小与位置。
+
+- [V3.0](https://xiaogouliu753-max.github.io/-/v3/)
 
 - [V2.0](https://xiaogouliu753-max.github.io/-/v2/)
 - [V1.0](https://xiaogouliu753-max.github.io/-/v1/)

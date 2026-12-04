@@ -1,0 +1,9 @@
+@import url("../v2/style.css");
+
+.silk.thread-drag {
+  cursor: grab;
+  will-change: transform;
+}
+.silk.thread-drag.dragging { cursor: grabbing; }
+.silk.thread-drag.busy { cursor: wait; }
+.composition { container-type: inline-size; }
