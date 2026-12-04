@@ -17,3 +17,4 @@ GitHub Pages 默认入口为 V3.0。V3.0 改善了丝线拖动，并固定浸染
 
 手势识别使用 MediaPipe Tasks Vision 0.10.21 及 Hand Landmarker 模型，运行文件由本站提供。库的许可证保存在 v2/vendor/LICENSE.txt。浏览器运行实现采用网页轮盘，TouchDesigner 桌面渲染器及 .toe 文件需通过 TouchDesigner 打开。
 V3.0 保留原织布步骤，手势织布将在后续更新
+V3.0 保留原织布步骤，手势织布将在后续更新
