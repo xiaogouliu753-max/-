@@ -32,6 +32,29 @@ let drag;
 let progress = 0;
 let suppressClick = false;
 const history = [];
+const captionImages = new Map();
+
+function loadCaption(file) {
+  if(!captionImages.has(file)) {
+    const img = new Image();
+    img.fetchPriority = "high";
+    img.src = new URL("../v2/assets/"+file,import.meta.url);
+    captionImages.set(file,img.decode().then(()=>img).catch(error=>{
+      captionImages.delete(file);
+      throw error;
+    }));
+  }
+  return captionImages.get(file);
+}
+
+async function updateCaption(scene,currentToken,currentIndex) {
+  const img = await loadCaption(scene.caption.file);
+  if(token !== currentToken || index !== currentIndex || craft.hidden) return;
+  caption.src = img.src;
+  caption.alt = scene.title;
+  place(caption,scene.caption.rect);
+  showCaption();
+}
 
 function place(node, [x,y,w,h]) {
   Object.assign(node.style, {
@@ -135,12 +158,7 @@ async function render() {
     setBusy(false);
     return;
   }
-  const nextCaption = new URL("../v2/assets/"+scene.caption.file,import.meta.url).href;
-  if(caption.src !== nextCaption) hideCaption();
   document.querySelector(".textile").style.backgroundImage = `url("../v2/assets/background-${scene.bg}.webp")`;
-  caption.src = nextCaption;
-  caption.alt = scene.title;
-  place(caption,scene.caption.rect);
   back.disabled = history.length === 0;
   restart.hidden = true;
   silk.classList.toggle("drag", Boolean(scene.drag));
@@ -150,6 +168,8 @@ async function render() {
   canvas.hidden = !scene.animation;
   silk.setAttribute("aria-label",scene.drag ? "按住蚕茧向左拖动，也可以按回车继续" : `点击查看${scene.title}`);
   try {
+    await updateCaption(scene,current,index);
+    if(current !== token) return;
     if (scene.object) {
       place(silk,scene.object.rect);
       image.src = new URL(scene.object.file,import.meta.url);
@@ -277,11 +297,7 @@ silk.addEventListener("pointermove",event => {
     index = nextIndex;
     craft.dataset.step = String(index);
     craft.dataset.title = scenes[index].title;
-    hideCaption();
-    caption.src = new URL("../v2/assets/"+scenes[index].caption.file,import.meta.url);
-    caption.alt = scenes[index].title;
-    place(caption,scenes[index].caption.rect);
-    caption.decode().then(showCaption).catch(fail);
+    updateCaption(scenes[index],token,index).catch(fail);
     back.disabled = history.length === 0;
   }
 });
