@@ -84,6 +84,8 @@ h1 { margin:0 0 8px; font-family:"Microsoft YaHei",sans-serif; font-size:clamp(2
 .weave-patterns { display:flex; gap:6px; }
 .weave-controls button { border:1px solid #bda77a; border-radius:20px; background:#201c1ce6; color:#fff; padding:9px 14px; min-height:40px; font:inherit; font-size:14px; }
 .weave-patterns [aria-pressed=true] { background:#653a27; }
+.weave-mouse-guide { position:absolute; right:42px; top:102px; width:34px; height:46px; object-fit:contain; pointer-events:none; filter:invert(1) drop-shadow(1px 2px 2px #000); animation:click-guide 1.6s ease-in-out infinite; }
+#weaving:has(.weave-preview:not([hidden])) .weave-mouse-guide { display:none; }
 #weave-status { position:absolute; right:20px; bottom:100px; width:60%; text-align:center; color:#eee0c6; font-size:14px; line-height:1.8; padding:6px 12px; border-radius:20px; background:#08080bd9; }
 .weave-preview { position:absolute; right:18px; bottom:150px; width:160px; aspect-ratio:4/3; border-radius:8px; overflow:hidden; }
 .weave-preview video { width:100%; height:100%; object-fit:cover; transform:scaleX(-1); }

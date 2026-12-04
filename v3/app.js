@@ -7,6 +7,7 @@ const craft = document.querySelector("#craft");
 const composition = document.querySelector(".composition");
 const silk = document.querySelector(".silk");
 const image = silk.querySelector("img");
+image.fetchPriority = "high";
 const canvas = silk.querySelector("canvas");
 const caption = document.querySelector(".caption");
 const back = document.querySelector("#back");
@@ -19,7 +20,7 @@ const metadata = await fetch("./assets/animations.json").then(response => {
   return response.json();
 });
 const player = new AnimationPlayer(canvas, metadata);
-const gallery = new Gallery(document.querySelector("#gallery"));
+let gallery;
 const weaving = new Weaving(document.querySelector("#weaving"));
 const guide = document.querySelector(".interaction-guide");
 let index = 0;
@@ -85,7 +86,8 @@ for (const button of document.querySelectorAll("[data-tab]")) {
       other.setAttribute("aria-pressed", String(other === button));
       document.getElementById(other.dataset.tab).hidden = other !== button;
     }
-    gallery.setVisible(button.dataset.tab === "gallery");
+    if(button.dataset.tab === "gallery" && !gallery) gallery = new Gallery(document.querySelector("#gallery"));
+    gallery?.setVisible(button.dataset.tab === "gallery");
     weaving.setVisible(button.dataset.tab === "craft" && Boolean(scenes[index].weaving));
     if (button.dataset.tab === "craft") render();
   });
@@ -142,6 +144,7 @@ async function render() {
   player.stop();
   for (const animation of silk.getAnimations()) animation.cancel();
   setBusy(true);
+  hint.textContent = "正在加载工艺素材…";
   loadError.hidden = true;
   const scene = scenes[index];
   craft.dataset.step = String(index);

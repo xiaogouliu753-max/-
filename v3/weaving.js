@@ -48,10 +48,7 @@ export class Weaving {
     });
     document.addEventListener("visibilitychange",()=>{if(document.hidden)this.stopCamera();});
     window.addEventListener("pagehide",()=>this.stopCamera());
-    this.ready=this.init().catch(error=>{
-      this.status.textContent="编织画面加载失败，请刷新页面重试。";
-      console.error(error);
-    });
+    this.ready=null;
   }
 
   async init() {
@@ -148,6 +145,15 @@ export class Weaving {
     this.section.hidden=!value;
     cancelAnimationFrame(this.frame);
     if(!value){this.stopCamera();return;}
+    if(!this.ready) {
+      this.status.textContent="正在加载编织纹样…";
+      this.ready=this.init().then(()=>{
+        if(!this.stream && !this.starting) this.status.textContent="移动手掌旋转织锦，张合手指控制扩散。也可拖动、滚轮操作，按 1 切换纹样。";
+      }).catch(error=>{
+        this.status.textContent="编织画面加载失败，请刷新页面重试。";
+        console.error(error);
+      });
+    }
     this.ready.then(()=>{
       if(!this.visible || !this.textures)return;
       const loop=time=>{
