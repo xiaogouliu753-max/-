@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="新疆艾德莱斯绸的交互工艺之旅与手势纹样相册。">
+  <title>艾德莱斯绸 · 工艺之旅 V3.0</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="../layout.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead"><nav aria-label="主导航">
+    <button data-tab="home" aria-label="首页" aria-pressed="false"></button>
+    <button data-tab="craft" aria-label="工艺介绍" aria-pressed="true"></button>
+    <button data-tab="gallery" aria-label="纹样相册" aria-pressed="false"></button>
+  </nav></header>
+  <main>
+    <section id="craft" aria-label="工艺介绍">
+      <div class="textile"></div>
+      <div class="composition">
+        <button class="silk" aria-label="按住蚕茧向左拖动"><img alt="" draggable="false"><canvas hidden></canvas></button>
+        <img class="caption" alt="">
+        <div class="vats" hidden></div>
+      </div>
+      <img class="fan" src="../v2/assets/fan.webp" alt="">
+      <div class="interaction-guide" aria-hidden="true"><img><span></span></div>
+      <section id="weaving" aria-label="纹样编织" hidden>
+        <img class="weave-copy" src="./assets/weave-background.png" alt="艾德莱斯纹样，植物纹、器物纹、几何纹、自然物象纹">
+        <canvas id="weave-canvas" aria-label="可旋转与扩散的艾德莱斯织锦"></canvas>
+        <div class="weave-controls"><div class="weave-patterns" aria-label="选择纹样"></div><button id="weave-camera">开启编织手势</button></div>
+        <p id="weave-status" role="status">移动手掌旋转织锦，拇指与食指张合控制扩散。也可拖动、滚轮操作，按 1 切换纹样。</p>
+        <div class="weave-preview" hidden><video autoplay muted playsinline></video></div>
+      </section>
+      <div class="craft-controls">
+        <button id="back" disabled>上一步</button>
+        <p id="hint" role="status">按住蚕茧，向左拖动</p>
+        <button id="restart" hidden>回到开头</button>
+      </div>
+      <p id="load-error" role="alert" hidden>素材加载失败，请点击重试。</p>
+    </section>
+    <section id="home" aria-label="首页" hidden></section>
+    <section id="gallery" aria-label="纹样相册" hidden>
+      <div class="gallery-heading"><h1>纹样相册</h1><p>手掌左右移动轮盘，握拳停住。第二只手捏合或张开，调整图片大小。</p></div>
+      <div class="orbit" aria-label="纹样轮盘"></div>
+      <figure class="spotlight" hidden><img alt=""><figcaption></figcaption><button id="close-pattern" aria-label="收起纹样">收起</button></figure>
+      <div class="gallery-controls">
+        <button id="previous-pattern">上一幅</button>
+        <span id="pattern-name" aria-live="polite"></span>
+        <button id="next-pattern">下一幅</button>
+        <button id="camera">开启手势</button>
+      </div>
+      <p id="camera-status" role="status">也可以拖动轮盘或点击纹样查看。摄像头画面在本机处理。</p>
+      <div class="camera-preview" hidden><video autoplay playsinline muted></video><canvas></canvas><span>蓝色为第一只手 · 粉色为第二只手</span></div>
+    </section>
+  </main>
+</body>
+</html>
