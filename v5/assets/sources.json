@@ -1,0 +1,34 @@
+{
+  "home": {
+    "source": "首页动画透明底.gif",
+    "sha256": "12a663c1599cd214b29d0dccff59c69ee0ab944db70443240e3981e26f63bef7",
+    "frames": 82,
+    "durationMs": 8200,
+    "crop": [
+      246,
+      61,
+      870,
+      640
+    ]
+  },
+  "immerse": {
+    "source": "浸染上色透明底.gif",
+    "sha256": "c3a2286551cd126c294466792e72eea818bd5e4a7f638f02b9d94698a327642f",
+    "frames": 53,
+    "durationMs": 5300,
+    "crop": [
+      151,
+      0,
+      709,
+      635
+    ]
+  },
+  "title": {
+    "source": "首页字体/艾德莱斯丝绸文字.png",
+    "sha256": "03a82c3cf983fbe1d87d1377c5430176fc1a335c119dfa59d74e8d7fb69efe24"
+  },
+  "background": {
+    "source": "底图.png",
+    "sha256": "60fb129cc31ec9b63cb417b469cd8e85bac025a5c4437cfdd381a3b6cc0d2933"
+  }
+}
